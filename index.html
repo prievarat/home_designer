@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream House Designer</title>
+    <!-- Google Fonts: Inter and Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ======================================== */
+        /* == 1. DESIGN BRIEF: ROOT VARIABLES == */
+        /* ======================================== */
+        :root {
+            /* Colors */
+            --primary-300: #F9C97A;
+            --primary-500: #F4A329;
+            --primary-700: #B45309;
+            --secondary-300: #7EDAD6;
+            --secondary-500: #2BB6B4;
+            --secondary-700: #0F766E;
+            --accent-300: #F49DB8;
+            --accent-500: #E8467B;
+            --accent-700: #A61E4D;
+            --bg: #FFF7F2;
+            --surface: #FFFFFF;
+            --surface-alt: #F5F7FA;
+            --border: #E6E9EF;
+            --text: #1F2937;
+            --text-2: #4B5563;
+            --text-muted: #6B7280;
+            --text-inverse: #FFFFFF;
+            --success: #2F9E44;
+            --warning: #F59F00;
+            --error: #D92D20;
+            --info: #2563EB;
+            
+            /* Typography */
+            --font-main: "Nunito", "Inter", system-ui, sans-serif;
+            
+            /* Spacing & Radius */
+            --radius-card: 16px;
+            --radius-pill: 9999px;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 12px;
+            --spacing-lg: 16px;
+            --spacing-xl: 24px;
+            
+            /* Shadow */
+            --shadow-card: 0 4px 14px rgba(17, 24, 39, 0.08);
+            
+            /* Transitions */
+            --transition: 180ms ease;
+        }
+
+        /* ======================================== */
+        /* == 2. BASE & GLOBAL STYLES == */
+        /* ======================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+        }
+        
+        h1 { font-size: 32px; }
+        h2 { font-size: 24px; color: var(--text-2); }
+        h3 { font-size: 20px; }
+
+        /* ======================================== */
+        /* == 3. COMPONENT STYLES (from Brief) == */
+        /* ======================================== */
+        .btn {
+            font-family: var(--font-main);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: 2px solid transparent;
+            border-radius: var(--radius-pill);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            justify-content: center;
+        }
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-700);
+            color: var(--text-inverse);
+            border-color: var(--primary-700);
+        }
+        .btn-primary:hover {
+            filter: brightness(95%);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-700);
+            border-color: var(--primary-300);
+        }
+        .btn-secondary:hover {
+            background-color: rgba(249, 201, 122, 0.24); /* --primary-300 with 24% opacity */
+        }
+        
+        .btn-danger {
+            background-color: transparent;
+            color: var(--error);
+            border-color: var(--accent-300);
+        }
+        .btn-danger:hover {
+            background-color: rgba(217, 45, 32, 0.1);
+        }
+        
+        /* Active state for tool buttons */
+        .btn.active {
+            background-color: var(--secondary-500);
+            color: var(--text-inverse);
+            border-color: var(--secondary-500);
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: var(--spacing-lg);
+        }
+        
+        .form-input {
+            font-family: var(--font-main);
+            font-size: 16px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary-500);
+            box-shadow: 0 0 0 2px var(--secondary-500);
+        }
+        
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-2);
+            margin-bottom: var(--spacing-xs);
+            display: block;
+        }
+        
+        input[type="color"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: transparent;
+        }
+        input[type="color"]::-webkit-color-swatch {
+            border-radius: 8px;
+            border: 2px solid var(--border);
+        }
+        input[type="color"]::-moz-color-swatch {
+            border-radius: 8px;
+            border: 2px solid var(--border);
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 5px;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity .2s;
+        }
+        input[type="range"]:hover {
+            opacity: 1;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-500);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-500);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* ======================================== */
+        /* == 4. APP LAYOUT & STYLES == */
+        /* ======================================== */
+        
+        /* Main application container */
+        .app-container {
+            max-width: 1400px; /* Increased max-width */
+            margin: var(--spacing-xl) auto;
+            padding: 0 var(--spacing-xl);
+        }
+
+        /* Toolbar at the top */
+        .app-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            background-color: var(--surface);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: var(--spacing-lg);
+        }
+        
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding-right: var(--spacing-lg);
+            border-right: 1px solid var(--border);
+        }
+        .tool-group:last-of-type {
+            border-right: none;
+            margin-left: auto; /* Push clear button to the end */
+        }
+        .tool-group h3 {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-right: var(--spacing-md);
+        }
+        
+        .tool-control {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Main content area (grid + palette) */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        /* When furniture mode is active */
+        .main-content.furniture-mode {
+            grid-template-columns: 3fr 1fr;
+        }
+
+        /* The floor plan grid */
+        .floor-plan-grid {
+            display: grid;
+            grid-template-columns: repeat(40, 1fr);
+            grid-template-rows: repeat(30, 1fr);
+            border: 2px solid var(--border);
+            background-color: var(--surface);
+            aspect-ratio: 4 / 3;
+            cursor: crosshair;
+            position: relative; /* Crucial for placing furniture */
+            overflow: hidden; /* Hide furniture overflow */
+            -webkit-user-select: none; /* Disable text selection */
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .grid-cell {
+            border-right: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.1s;
+        }
+        
+        /* Furniture Palette */
+        .furniture-palette {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            gap: var(--spacing-lg);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: var(--spacing-lg);
+            max-height: 70vh; /* Set max height for scrolling */
+            overflow-y: auto;
+        }
+        .main-content.furniture-mode .furniture-palette {
+            display: flex; /* Show when in furniture mode */
+        }
+
+        .furniture-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            background-color: var(--surface);
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            cursor: grab;
+            transition: var(--transition);
+        }
+        .furniture-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-color: var(--secondary-300);
+        }
+        .furniture-item:active {
+            cursor: grabbing;
+        }
+        .furniture-item span {
+            font-weight: 600;
+            color: var(--text-2);
+        }
+        .furniture-item svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* Placed Furniture on Grid */
+        .placed-furniture {
+            position: absolute;
+            width: 50px; /* Default size, can be overridden */
+            height: 50px; /* Default size, can be overridden */
+            cursor: move;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: box-shadow var(--transition), transform var(--transition);
+        }
+        .placed-furniture.is-selected {
+            box-shadow: 0 0 0 3px var(--info);
+            z-index: 20;
+        }
+        .placed-furniture svg {
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Allow clicks to pass through to the div */
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        /* Message Modal (for alerts) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+        .modal-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            background-color: var(--surface);
+            border-radius: var(--radius-card);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-card);
+            max-width: 600px; /* Wider modal */
+            width: 90%;
+            transform: scale(0.9);
+            transition: transform var(--transition);
+        }
+        .modal-overlay.visible .modal-content {
+            transform: scale(1);
+        }
+        .modal-content h3 {
+            color: var(--primary-700);
+            margin-bottom: var(--spacing-lg);
+            text-align: left;
+        }
+        .modal-content p {
+            color: var(--text-2);
+            margin-bottom: var(--spacing-md);
+            text-align: left;
+        }
+        .modal-content ul {
+            text-align: left;
+            margin-left: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            color: var(--text-2);
+        }
+        .modal-content li {
+            margin-bottom: var(--spacing-sm);
+        }
+        .modal-content strong {
+            color: var(--secondary-700);
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+        
+        <!-- Top Toolbar -->
+        <header class="app-toolbar">
+            <div class="tool-group">
+                <h3>Tools</h3>
+                <button id="tool-draw" class="btn btn-secondary active" title="Draw">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" /></svg>
+                    Draw
+                </button>
+                <button id="tool-fill" class="btn btn-secondary" title="Fill">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l7.5-7.5 7.5 7.5m-15 6l7.5-7.5 7.5 7.5" transform="rotate(180 12 12)" style="transform-origin: center;"></path><path stroke-linecap="round" stroke-linejoin="round" d="M21 15c0 1.5-3 5.25-9 5.25S3 16.5 3 15"></path></svg>
+                    Fill
+                </button>
+                <button id="tool-erase" class="btn btn-secondary">Erase</button>
+                <button id="tool-furniture" class="btn btn-secondary">Furniture</button>
+                <button id="tool-help" class="btn btn-secondary" title="Help">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c.393-.53 1.08-.824 1.82-.824s1.427.294 1.82.824l.028.038c.393.53.63 1.156.63 1.812 0 .656-.237 1.282-.63 1.812l-.028.038c-.393.53-.82.81-1.32.979-.313.104-.63.163-.97.163h-.01c-.34 0-.657-.06-.97-.163-.5-.168-.927-.45-1.32-.98l-.028-.038c-.393-.53-.63-1.156-.63-1.812 0-.656.237-1.282.63-1.812l.028-.038ZM12 18.75c.621 0 1.125-.504 1.125-1.125s-.504-1.125-1.125-1.125-1.125.504-1.125 1.125.504 1.125 1.125 1.125Z" /></svg>
+                    Help
+                </button>
+            </div>
+            
+            <div id="draw-tools" class="tool-group">
+                <h3>Room</h3>
+                <div class="tool-control">
+                    <label for="room-name" class="form-label">Name</label>
+                    <input type="text" id="room-name" class="form-input" value="Bedroom">
+                </div>
+                <div class="tool-control">
+                    <label for="room-color" class="form-label">Color</label>
+                    <input type="color" id="room-color" value="#F9C97A"> <!-- --primary-300 -->
+                </div>
+            </div>
+            
+            <!-- NEW: Item Settings Toolbar -->
+            <div id="item-settings-tools" class="tool-group" style="display: none;">
+                <h3>Item Settings</h3>
+                <div class="tool-control" style="min-width: 120px;">
+                    <label for="item-size" class="form-label">Size</label>
+                    <input type="range" id="item-size" min="0.5" max="2.0" value="1.0" step="0.1">
+                </div>
+                <div class="tool-control">
+                    <label for="item-color" class="form-label">Color</label>
+                    <input type="color" id="item-color" value="#7EDAD6"> <!-- --secondary-300 -->
+                </div>
+                <button id="item-rotate" class="btn btn-secondary" title="Rotate 90°">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 14.974-2.399l-.001-.001A8.25 8.25 0 0 0 5.352 6.346v.001l-3.18 3.182Z" /></svg>
+                </button>
+                <button id="item-delete" class="btn btn-danger" title="Delete Item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12.548 0A48.064 48.064 0 0 1 6.627 5.19m0 0A48.1 48.1 0 0 1 6.627 5.19m0 0A48.064 48.064 0 0 1 6.627 5.19m-3.863-1.908a.375.375 0 0 1 .375-.375h16.5a.375.375 0 0 1 .375.375v.001c0 .207-.168.375-.375.375H3.136a.375.375 0 0 1-.375-.375v-.001Z" /></svg>
+                </button>
+            </div>
+
+            <div class="tool-group">
+                <button id="tool-clear" class="btn btn-secondary">Clear All</button>
+            </div>
+        </header>
+
+        <!-- Main Content (Grid + Palette) -->
+        <main id="main-content" class="main-content">
+            
+            <!-- Floor Plan Grid -->
+            <div class="card">
+                <h2 style="margin-bottom: var(--spacing-lg);">Floor Plan</h2>
+                <div id="floor-plan-grid" class="floor-plan-grid">
+                    <!-- Grid cells will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Furniture Palette -->
+            <aside id="furniture-palette" class="furniture-palette">
+                <h2 style="margin-bottom: var(--spacing-md);">Furniture</h2>
+                <!-- Furniture items will be generated by JavaScript -->
+            </aside>
+
+        </main>
+        
+        <!-- Custom Message Modal -->
+        <div id="message-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 id="modal-title">Heads up!</h3>
+                <p id="modal-message">This is a message.</p>
+                <div class="modal-footer">
+                    <button id="modal-close" class="btn btn-primary">Got it</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Help Modal -->
+        <div id="help-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h3>How to Use the Dream House Designer</h3>
+                <p>Follow these steps to design your house:</p>
+                <ul>
+                    <li><strong>1. Draw Rooms:</strong>
+                        Select the <strong>"Draw"</strong> tool. This works like a pencil. Click and drag on the grid to draw the *outlines* (walls) of your rooms.
+                    </li>
+                    <li><strong>2. Fill Rooms:</strong>
+                        Select the <strong>"Fill"</strong> tool (the paint bucket). Choose a room name and color. Click *inside* the empty outline you just drew to fill the entire enclosed area.
+                    </li>
+                    <li><strong>3. Erase:</strong>
+                        Select the <strong>"Erase"</strong> tool to click and drag over any cells you want to remove.
+                    </li>
+                    <li><strong>4. Add Furniture:</strong>
+                        Select the <strong>"Furniture"</strong> tool. The furniture palette will appear. Drag and drop items (like a bed or sofa) onto your floor plan.
+                    </li>
+                    <li><strong>5. Edit Furniture:</strong>
+                            <li>**Rotate** it 90 degrees.</li>
+                            <li>Change its main **Color**.</li>
+                            <li>**Delete** it.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Move Items:</strong>
+                        You can move any piece of furniture at any time by simply clicking and dragging it.
+                    </li>
+                </ul>
+                <div class="modal-footer">
+                    <button id="help-modal-close" class="btn btn-primary">Let's build!</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ======================================== -->
+    <!-- == 5. JAVASCRIPT LOGIC == -->
+    <!-- ======================================== -->
+    <script>
+        // --- 1. SVG ICONS ---
+        // Top-down SVG drawings for furniture.
+        // `data-colorable="true"` is added to parts we want to be able to change.
+        const FURNITURE_ICONS = {
+            doubleBed: {
+                svg: `<svg viewBox="0 0 100 100"><g><rect x="15" y="10" width="70" height="85" rx="8" ry="8" fill="#a56a4a" /><rect data-colorable="true" x="15" y="30" width="70" height="65" rx="5" ry="5" fill="#F9C97A" /><rect x="15" y="30" width="70" height="10" fill="rgba(255,255,255,0.3)" /><rect x="20" y="12" width="28" height="15" rx="3" ry="3" fill="#FFFFFF" /><rect x="52" y="12" width="28" height="15" rx="3" ry="3" fill="#FFFFFF" /></g></svg>`,
+                width: 70, height: 95
+            },
+            singleBed: {
+                svg: `<svg viewBox="0 0 100 100"><g><rect x="25" y="10" width="50" height="85" rx="8" ry="8" fill="#a56a4a" /><rect data-colorable="true" x="25" y="30" width="50" height="65" rx="5" ry="5" fill="#F9C97A" /><rect x="25" y="30" width="50" height="10" fill="rgba(255,255,255,0.3)" /><rect x="30" y="12" width="40" height="15" rx="3" ry="3" fill="#FFFFFF" /></g></svg>`,
+                width: 50, height: 95
+            },
+            sofa: {
+                svg: `<svg viewBox="0 0 100 100"><g><rect data-colorable="true" x="10" y="20" width="80" height="60" rx="8" ry="8" fill="#7EDAD6" /><rect x="10" y="20" width="80" height="15" rx="5" ry="5" fill="#0F766E" /><rect x="10" y="20" width="12" height="60" rx="5" ry="5" fill="#0F766E" /><rect x="78" y="20" width="12" height="60" rx="5" ry="5" fill="#0F766E" /><rect x="25" y="38" width="22" height="35" rx="5" ry="5" fill="#FFFFFF" opacity="0.5" /><rect x="53" y="38" width="22" height="35" rx="5" ry="5" fill="#FFFFFF" opacity="0.5" /></g></svg>`,
+                width: 100, height: 60
+            },
+            chair: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="25" y="25" width="50" height="50" rx="8" ry="8" fill="#7EDAD6" /><rect x="25" y="20" width="50" height="15" rx="3" ry="3" fill="#0F766E" /><rect x="25" y="25" width="10" height="50" rx="3" ry="3" fill="#0F766E" opacity="0.5"/><rect x="65" y="25" width="10" height="50" rx="3" ry="3" fill="#0F766E" opacity="0.5"/></svg>`,
+                width: 40, height: 40
+            },
+            diningTable: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="10" y="20" width="80" height="60" rx="10" ry="10" fill="#a56a4a" /><path d="M15 25 h70 v10 h-70 z M15 45 h70 v10 h-70 z M15 65 h70 v10 h-70 z" fill="#b57a5a" opacity="0.5" /></svg>`,
+                width: 80, height: 60
+            },
+            roundTable: {
+                svg: `<svg viewBox="0 0 100 100"><circle data-colorable="true" cx="50" cy="50" r="35" fill="#a56a4a" /><circle cx="50" cy="50" r="25" fill="#b57a5a" opacity="0.5" /></svg>`,
+                width: 60, height: 60
+            },
+            desk: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="15" y="25" width="70" height="50" rx="5" ry="5" fill="#a56a4a" /><rect x="18" y="28" width="45" height="44" fill="#b57a5a" opacity="0.5" /><rect x="70" y="28" width="12" height="44" fill="#69402a" /></svg>`,
+                width: 70, height: 40
+            },
+            officeChair: {
+                svg: `<svg viewBox="0 0 100 100"><g><rect data-colorable="true" x="30" y="30" width="40" height="40" rx="5" ry="5" fill="#4B5563" /><rect x="30" y="25" width="40" height="10" rx="3" ry="3" fill="#1F2937" /><rect x="25" y="30" width="10" height="40" rx="3" ry="3" fill="#1F2937" /><rect x="65" y="30" width="10" height="40" rx="3" ry="3" fill="#1F2937" /></g></svg>`,
+                width: 45, height: 45
+            },
+            bookcase: {
+                svg: `<svg viewBox="0 0 100 100"><g><rect data-colorable="true" x="20" y="10" width="60" height="30" rx="5" ry="5" fill="#a56a4a" /><rect x="25" y="14" width="8" height="22" fill="#E8467B" /><rect x="35" y="14" width="8" height="22" fill="#2F9E44" /><rect x="45" y="14" width="8" height="22" fill="#2563EB" /><rect x="55" y="14" width="8" height="22" fill="#F59F00" /><rect x="65" y="14" width="8" height="22" fill="#7EDAD6" /></g></svg>`,
+                width: 80, height: 30
+            },
+            rug: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="10" y="20" width="80" height="60" rx="10" ry="10" fill="#E8467B" /><path d="M10 30 h80 v10 h-80 z M10 50 h80 v10 h-80 z" fill="#FFF" opacity="0.2" /></svg>`,
+                width: 90, height: 60
+            },
+            plant: {
+                svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="25" fill="#B45309" /><g data-colorable="true" fill="#2F9E44"><ellipse cx="40" cy="40" rx="20" ry="15" transform="rotate(-30 40 40)" /><ellipse cx="60" cy="40" rx="20" ry="15" transform="rotate(30 60 40)" /><ellipse cx="40" cy="60" rx="20" ry="15" transform="rotate(-60 40 60)" /><ellipse cx="60" cy="60" rx="20" ry="15" transform="rotate(60 60 60)" /></g></svg>`,
+                width: 40, height: 40
+            },
+            tv: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="10" y="30" width="80" height="10" rx="3" ry="3" fill="#4B5563" /><rect x="15" y="32" width="70" height="6" fill="#1F2937" /></svg>`,
+                width: 90, height: 20
+            },
+            bathtub: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="15" y="10" width="70" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#E6E9EF" stroke-width="4" /><rect x="16" y="11" width="68" height="38" rx="14" ry="14" fill="#aeeef2" opacity="0.5" /><circle cx="28" cy="20" r="3" fill="#9CA3AF" /><circle cx="28" cy="20" r="1" fill="#FFFFFF" /></svg>`,
+                width: 70, height: 40
+            },
+            toilet: {
+                svg: `<svg viewBox="0 0 100 100"><rect x="30" y="20" width="40" height="20" rx="5" ry="5" fill="#E6E9EF" /><rect data-colorable="true" x="30" y="40" width="40" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#E6E9EF" stroke-width="3" /><rect x="35" y="45" width="30" height="30" rx="10" ry="10" fill="#aeeef2" opacity="0.5" /></svg>`,
+                width: 40, height: 50
+            },
+            sink: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="25" y="20" width="50" height="35" rx="5" ry="5" fill="#FFFFFF" stroke="#E6E9EF" stroke-width="3" /><circle cx="50" cy="38" r="8" fill="#aeeef2" opacity="0.5" /><circle cx="50" cy="28" r="4" fill="#9CA3AF" /></svg>`,
+                width: 50, height: 35
+            },
+            kitchenCounter: {
+                svg: `<svg viewBox="0 0 100 100"><rect data-colorable="true" x="10" y="10" width="80" height="40" rx="5" ry="5" fill="#F5F7FA" stroke="#9CA3AF" stroke-width="2" /><rect x="15" y="15" width="30" height="30" rx="5" ry="5" fill="#FFFFFF" stroke="#E6E9EF" stroke-width="2" /><circle cx="60" cy="30" r="8" fill="#E6E9EF" /><circle cx="75" cy="30" r="8" fill="#E6E9EF" /></svg>`,
+                width: 100, height: 50
+            },
+        };
+
+        // --- 2. GLOBAL STATE ---
+        let currentTool = 'draw'; // 'draw', 'fill', 'erase', 'furniture'
+        let isDrawing = false; // Mouse down state for painting
+        let selectedFurniture = null; // The currently selected furniture item
+        const numCols = 40; // Grid dimensions
+        const numRows = 30; // Grid dimensions
+        
+        // --- 3. DOM ELEMENTS ---
+        const grid = document.getElementById('floor-plan-grid');
+        const mainContent = document.getElementById('main-content');
+        const palette = document.getElementById('furniture-palette');
+        
+        // Toolbar elements
+        const toolDrawBtn = document.getElementById('tool-draw');
+        const toolFillBtn = document.getElementById('tool-fill');
+        const toolEraseBtn = document.getElementById('tool-erase');
+        const toolFurnitureBtn = document.getElementById('tool-furniture');
+        const toolHelpBtn = document.getElementById('tool-help');
+        const toolClearBtn = document.getElementById('tool-clear');
+        const drawTools = document.getElementById('draw-tools');
+        const roomNameInput = document.getElementById('room-name');
+        const roomColorInput = document.getElementById('room-color');
+        
+        // Item Settings elements
+        const itemSettingsTools = document.getElementById('item-settings-tools');
+        const itemSizeSlider = document.getElementById('item-size');
+        const itemColorInput = document.getElementById('item-color');
+        const itemRotateBtn = document.getElementById('item-rotate');
+        const itemDeleteBtn = document.getElementById('item-delete');
+        
+        // Modal elements
+        const messageModal = document.getElementById('message-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCloseBtn = document.getElementById('modal-close');
+        
+        // Help Modal elements
+        const helpModal = document.getElementById('help-modal');
+        const helpModalCloseBtn = document.getElementById('help-modal-close');
+
+        // --- 4. CORE FUNCTIONS ---
+
+        /**
+         * Populates the grid with cells
+         */
+        function createGrid() {
+            grid.innerHTML = ''; // Clear existing grid
+            
+            for (let i = 0; i < numRows * numCols; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                
+                // Add coordinates for flood fill
+                cell.dataset.x = i % numCols;
+                cell.dataset.y = Math.floor(i / numCols);
+                
+                grid.appendChild(cell);
+            }
+        }
+
+        /**
+         * Populates the furniture palette
+         */
+        function populatePalette() {
+            palette.innerHTML = ''; // Clear existing
+            
+            // Add a title
+            const title = document.createElement('h2');
+            title.style.marginBottom = 'var(--spacing-md)';
+            title.textContent = 'Furniture';
+            palette.appendChild(title);
+
+            for (const type in FURNITURE_ICONS) {
+                const data = FURNITURE_ICONS[type];
+                const item = document.createElement('div');
+                item.className = 'furniture-item';
+                item.dataset.type = type;
+                item.draggable = true;
+                
+                // Capitalize first letter of type for the name
+                const name = type.charAt(0).toUpperCase() + type.slice(1).replace(/([A-Z])/g, ' $1').trim();
+                
+                item.innerHTML = `
+                    ${data.svg}
+                    <span>${name}</span>
+                `;
+                
+                item.addEventListener('dragstart', handleDragStart);
+                palette.appendChild(item);
+            }
+        }
+        
+        /**
+         * Shows a custom message to the user
+         */
+        function showMessage(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            messageModal.classList.add('visible');
+        }
+        
+        /**
+         * Selects a piece of furniture
+         */
+        function selectFurniture(el) {
+            if (selectedFurniture) {
+                selectedFurniture.classList.remove('is-selected');
+            }
+            
+            selectedFurniture = el;
+            selectedFurniture.classList.add('is-selected');
+            
+            // Update settings panel
+            itemSettingsTools.style.display = 'flex';
+            
+            // Set scale
+            const currentScale = el.dataset.scale || 1.0;
+            itemSizeSlider.value = currentScale;
+            
+            // Set color
+            const colorablePart = el.querySelector('[data-colorable="true"]');
+            if (colorablePart) {
+                // Ensure fill is a string before calling rgbToHex
+                let currentFill = colorablePart.style.fill || colorablePart.getAttribute('fill');
+                if (typeof currentFill !== 'string') {
+                    currentFill = '#000000'; // Default fallback
+                }
+                itemColorInput.value = rgbToHex(currentFill);
+                itemColorInput.disabled = false;
+            } else {
+                itemColorInput.disabled = true;
+            }
+        }
+        
+        /**
+         * Deselects any furniture
+         */
+        function deselectFurniture() {
+            if (selectedFurniture) {
+                selectedFurniture.classList.remove('is-selected');
+            }
+            selectedFurniture = null;
+            itemSettingsTools.style.display = 'none';
+        }
+
+        // --- 5. EVENT HANDLERS ---
+
+        /**
+         * Handles tool selection from the toolbar
+         */
+        function selectTool(tool) {
+            currentTool = tool;
+            
+            // Update button active states
+            toolDrawBtn.classList.toggle('active', tool === 'draw');
+            toolFillBtn.classList.toggle('active', tool === 'fill');
+            toolEraseBtn.classList.toggle('active', tool === 'erase');
+            toolFurnitureBtn.classList.toggle('active', tool === 'furniture');
+            
+            // Show/hide relevant UI
+            mainContent.classList.toggle('furniture-mode', tool === 'furniture');
+            drawTools.style.display = (tool === 'draw' || tool === 'fill') ? 'flex' : 'none';
+            
+            // Update cursor
+            if (tool === 'draw') grid.style.cursor = 'crosshair';
+            else if (tool === 'fill') grid.style.cursor = 'pointer'; // A 'bucket' cursor
+            else if (tool === 'erase') grid.style.cursor = 'not-allowed';
+            else grid.style.cursor = 'default';
+            
+            deselectFurniture(); // Deselect when changing tools
+        }
+
+        // --- Painting / Erasing Handlers ---
+        
+        function handleCellPaintStart(e) {
+            if (currentTool !== 'draw' && currentTool !== 'erase') return;
+            e.preventDefault();
+            isDrawing = true;
+            paintCell(e.target);
+            deselectFurniture();
+        }
+        
+        function handleCellPaint(e) {
+            if (!isDrawing) return;
+            if (currentTool !== 'draw' && currentTool !== 'erase') return;
+            paintCell(e.target);
+        }
+        
+        function handleCellPaintStop() {
+            isDrawing = false;
+        }
+        
+        // Stop drawing if mouse leaves the grid
+        grid.addEventListener('mouseleave', () => {
+            isDrawing = false;
+        });
+
+        /**
+         * Applies the correct color or erase action to a cell
+         */
+        function paintCell(cell) {
+            if (cell.classList.contains('grid-cell')) {
+                if (currentTool === 'draw') {
+                    cell.style.backgroundColor = roomColorInput.value;
+                    cell.dataset.roomName = roomNameInput.value || 'Unnamed Room';
+                } else if (currentTool === 'erase') {
+                    cell.style.backgroundColor = ''; // Reset to default
+                    delete cell.dataset.roomName;
+                }
+            }
+        }
+
+        // --- Drag & Drop Handlers (Furniture) ---
+        
+        function handleDragStart(e) {
+            e.dataTransfer.setData('text/plain', e.target.dataset.type);
+            e.dataTransfer.effectAllowed = 'copy';
+            deselectFurniture();
+        }
+        
+        grid.addEventListener('dragover', (e) => {
+            e.preventDefault(); // Allow drop
+            e.dataTransfer.dropEffect = 'copy';
+        });
+        
+        grid.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (currentTool !== 'furniture') {
+                showMessage('Wrong Tool', 'Please select the "Furniture" tool to place items.');
+                return;
+            }
+            
+            const type = e.dataTransfer.getData('text/plain');
+            const data = FURNITURE_ICONS[type];
+            if (!data) return;
+            
+            const gridRect = grid.getBoundingClientRect();
+            const x = e.clientX - gridRect.left;
+            const y = e.clientY - gridRect.top;
+            
+            const furniture = document.createElement('div');
+            furniture.className = 'placed-furniture';
+            furniture.innerHTML = data.svg;
+            furniture.style.width = `${data.width}px`;
+            furniture.style.height = `${data.height}px`;
+            
+            // Position it. Center it on the cursor.
+            furniture.style.left = `${x - data.width / 2}px`;
+            furniture.style.top = `${y - data.height / 2}px`;
+            
+            // Store initial data
+            furniture.dataset.rotation = 0;
+            furniture.dataset.scale = 1.0;
+            
+            // Make it movable and selectable
+            makeMovable(furniture);
+            furniture.addEventListener('click', (e) => {
+                e.stopPropagation(); // Don't deselect
+                selectFurniture(furniture);
+            });
+            
+            grid.appendChild(furniture);
+            selectFurniture(furniture); // Select new item
+        });
+        
+        // Deselect when clicking the grid
+        grid.addEventListener('mousedown', (e) => {
+            // If the click is on the grid itself or a grid cell, deselect any furniture.
+            if (e.target === grid || e.target.classList.contains('grid-cell')) {
+                deselectFurniture();
+            }
+
+            // Handle painting/filling
+            if (e.target.classList.contains('grid-cell')) {
+                if (currentTool === 'draw' || currentTool === 'erase') {
+                    isDrawing = true;
+                    paintCell(e.target);
+                } else if (currentTool === 'fill') {
+                    floodFill(e.target);
+                }
+            }
+        });
+
+        grid.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            if (currentTool === 'draw' || currentTool === 'erase') {
+                if (e.target.classList.contains('grid-cell')) {
+                    paintCell(e.target);
+                }
+            }
+        });
+
+        grid.addEventListener('mouseup', () => {
+            isDrawing = false;
+        });
+
+        // Stop drawing if mouse leaves the grid
+        grid.addEventListener('mouseleave', () => {
+            isDrawing = false;
+        });
+
+        /**
+         * Fills an enclosed area with color (Flood Fill Algorithm)
+         */
+        function floodFill(startCell) {
+            if (!startCell.classList.contains('grid-cell')) return;
+
+            const allCells = grid.children;
+            const startX = parseInt(startCell.dataset.x);
+            const startY = parseInt(startCell.dataset.y);
+            
+            const targetColor = startCell.style.backgroundColor || ''; // Get color, normalize ""
+            const fillColor = roomColorInput.value;
+            const roomName = roomNameInput.value || 'Unnamed Room';
+
+            if (targetColor === fillColor) {
+                return; // Already filled
+            }
+
+            const queue = [[startX, startY]];
+            
+            while (queue.length > 0) {
+                if (queue.length > 20000) { // Safety break for huge fills
+                    console.error("Fill too large, stopping.");
+                    break;
+                }
+
+                const [x, y] = queue.shift();
+
+                if (x < 0 || x >= numCols || y < 0 || y >= numRows) {
+                    continue; // Out of bounds
+                }
+
+                const cellIndex = y * numCols + x;
+                const cell = allCells[cellIndex];
+                
+                const currentColor = cell.style.backgroundColor || '';
+
+                if (currentColor === targetColor) {
+                    cell.style.backgroundColor = fillColor;
+                    cell.dataset.roomName = roomName;
+
+                    // Add neighbors to the queue
+                    queue.push([x + 1, y]);
+                    queue.push([x - 1, y]);
+                    queue.push([x, y + 1]);
+                    queue.push([x, y - 1]);
+                }
+            }
+        }
+
+        /**
+         * Makes a placed furniture item movable
+         */
+        function makeMovable(element) {
+            element.addEventListener('mousedown', (e) => {
+                // Allow move only if 'furniture' tool is active OR if it's the selected item
+                if (currentTool !== 'furniture' && !element.classList.contains('is-selected')) {
+                    // If not in furniture tool, selecting it should be the only action
+                    return;
+                }
+
+                e.preventDefault();
+                e.stopPropagation(); // Prevent grid painting
+                
+                const elRect = element.getBoundingClientRect();
+                const gridRect = grid.getBoundingClientRect();
+                
+                let offsetX = e.clientX - elRect.left;
+                let offsetY = e.clientY - elRect.top;
+
+                function onMouseMove(moveEvent) {
+                    let newLeft = moveEvent.clientX - gridRect.left - offsetX;
+                    let newTop = moveEvent.clientY - gridRect.top - offsetY;
+
+                    // Constrain to grid boundaries
+                    newLeft = Math.max(0, Math.min(newLeft, gridRect.width - elRect.width));
+                    newTop = Math.max(0, Math.min(newTop, gridRect.height - elRect.height));
+
+                    element.style.left = `${newLeft}px`;
+                    element.style.top = `${newTop}px`;
+                }
+
+                function onMouseUp() {
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                }
+
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+            });
+        }
+        
+        // --- Item Settings Handlers ---
+        
+        itemSizeSlider.addEventListener('input', (e) => {
+            if (!selectedFurniture) return;
+            const newScale = e.target.value;
+            selectedFurniture.dataset.scale = newScale;
+            updateTransform(selectedFurniture);
+        });
+        
+        itemRotateBtn.addEventListener('click', () => {
+            if (!selectedFurniture) return;
+            let currentRotation = parseInt(selectedFurniture.dataset.rotation || 0);
+            currentRotation = (currentRotation + 90) % 360;
+            selectedFurniture.dataset.rotation = currentRotation;
+            updateTransform(selectedFurniture);
+        });
+        
+        itemColorInput.addEventListener('input', (e) => {
+            if (!selectedFurniture) return;
+            const newColor = e.target.value;
+            const colorableParts = selectedFurniture.querySelectorAll('[data-colorable="true"]');
+            colorableParts.forEach(part => {
+                part.style.fill = newColor;
+            });
+        });
+        
+        itemDeleteBtn.addEventListener('click', () => {
+            if (!selectedFurniture) return;
+            selectedFurniture.remove();
+            deselectFurniture();
+        });
+        
+        /**
+         * Helper to update transform with both scale and rotate
+         */
+        function updateTransform(element) {
+            const scale = element.dataset.scale || 1.0;
+            const rotation = element.dataset.rotation || 0;
+            element.style.transform = `scale(${scale}) rotate(${rotation}deg)`;
+        }
+        
+        /**
+         * Helper to convert rgb(r, g, b) to #hex
+         */
+        function rgbToHex(rgb) {
+            if (!rgb) return '#000000';
+            if (rgb.startsWith('#')) return rgb;
+            
+            let parts = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+            if (!parts) return rgb; // Failsafe
+            
+            delete parts[0];
+            for (let i = 1; i <= 3; ++i) {
+                parts[i] = parseInt(parts[i]).toString(16);
+                if (parts[i].length == 1) parts[i] = '0' + parts[i];
+            }
+            return '#' + parts.join('');
+        }
+        
+        // --- 6. INITIALIZATION ---
+        
+        window.addEventListener('load', () => {
+            // Setup initial state
+            createGrid();
+            populatePalette();
+            selectTool('draw'); // Start with draw tool
+            
+            // Toolbar Listeners
+            toolDrawBtn.addEventListener('click', () => selectTool('draw'));
+            toolFillBtn.addEventListener('click', () => selectTool('fill'));
+            toolEraseBtn.addEventListener('click', () => selectTool('erase'));
+            toolFurnitureBtn.addEventListener('click', () => selectTool('furniture'));
+            
+            toolHelpBtn.addEventListener('click', () => {
+                helpModal.classList.add('visible');
+            });
+            
+            toolClearBtn.addEventListener('click', () => {
+                // Clear grid cells
+                createGrid(); 
+                // Clear placed furniture
+                document.querySelectorAll('.placed-furniture').forEach(el => el.remove());
+                deselectFurniture();
+                showMessage('Cleared!', 'Your floor plan has been reset.');
+            });
+            
+            // Modal close buttons
+            modalCloseBtn.addEventListener('click', () => {
+                messageModal.classList.remove('visible');
+            });
+            helpModalCloseBtn.addEventListener('click', () => {
+                helpModal.classList.remove('visible');
+            });
+        });
+        
+    </script>
+</body>
+</html>
+
+
+
+
+
+
